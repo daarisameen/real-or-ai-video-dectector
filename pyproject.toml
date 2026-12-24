@@ -1,0 +1,41 @@
+[project]
+name = "realorai"
+version = "0.1.0"
+description = "Check whether the person in a video is AI-generated: a Gemini-based pipeline with code-side scoring, a web page, a CLI and an HTTP API."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.58",
+    "python-multipart>=0.0.37",
+    "google-genai>=3.12",
+    "pydantic>=2.11",
+    "pydantic-settings>=2.16",
+    "loguru>=0.8",
+]
+
+[project.scripts]
+realorai = "realorai.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "pytest-asyncio>=1.0", "httpx>=0.29", "ruff>=0.17"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/realorai"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]  # the formatter keeps code to 120 columns; long messages and prompt lines stay whole
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
