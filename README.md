@@ -44,7 +44,7 @@ You need:
 - A Gemini API key (next section).
 
 ```bash
-git clone https://github.com/daarisameen/real-or-ai-video.git
+git clone https://github.com/daarisameen/real-or-ai-video-dectector.git real-or-ai-video
 cd real-or-ai-video
 ./scripts/setup.sh        # checks the tools, installs the packages, creates .env from .env.example
 ```
